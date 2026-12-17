@@ -1,0 +1,14 @@
+{
+  "name": "DocFlow — Test sender (demo helper)",
+  "nodes": [
+    {"id":"3451c837-3322-4d77-a4a1-227b2279558c","name":"Run test","type":"n8n-nodes-base.manualTrigger","typeVersion":1,"position":[0,0],"parameters":{}},
+    {"id":"d0c2d465-e981-4b8f-b17c-1e0cb7b2cd3d","name":"Fetch sample invoice PDF","type":"n8n-nodes-base.httpRequest","typeVersion":4.5,"position":[224,0],"parameters":{"url":"https://raw.githubusercontent.com/protrading104/docflow-ai-document-intake/main/sample-invoices/invoice_SteelWorks_7741.pdf","options":{"response":{"response":{"responseFormat":"file","outputPropertyName":"data"}}}}},
+    {"id":"d9c8412f-e857-42b6-9679-c6ced64162a4","name":"Email invoice to intake inbox","type":"n8n-nodes-base.gmail","typeVersion":2.3,"position":[448,0],"parameters":{"resource":"message","operation":"send","sendTo":"your-intake-inbox@example.com","subject":"Invoice SW-7741 from SteelWorks Supply","emailType":"text","message":"Hello, please find attached our invoice SW-7741. Payment terms Net 30. Regards, SteelWorks Supply LLC","options":{"appendAttribution":false,"senderName":"SteelWorks Supply","attachmentsUi":{"attachmentsBinary":[{"property":"data"}]}}}}
+  ],
+  "connections": {
+    "Run test": {"main": [[{"node": "Fetch sample invoice PDF", "type": "main", "index": 0}]]},
+    "Fetch sample invoice PDF": {"main": [[{"node": "Email invoice to intake inbox", "type": "main", "index": 0}]]}
+  },
+  "settings": {"executionOrder": "v1"},
+  "pinData": {}
+}

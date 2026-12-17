@@ -1,0 +1,12 @@
+{
+  "name": "DocFlow — Setup (run once)",
+  "nodes": [
+    {"id":"f4d050dd-d343-4c18-a034-48ebeb2a3ec3","name":"Run setup","type":"n8n-nodes-base.manualTrigger","typeVersion":1,"position":[0,0],"parameters":{}},
+    {"id":"71442b32-dd39-4597-9aed-376323fb43aa","name":"Create DocFlow ERP spreadsheet","type":"n8n-nodes-base.googleSheets","typeVersion":4.7,"position":[224,0],"parameters":{"resource":"spreadsheet","operation":"create","title":"DocFlow ERP — Atlas Manufacturing","sheetsUi":{"sheetValues":[{"title":"Documents"},{"title":"Line Items"}]}}}
+  ],
+  "connections": {
+    "Run setup": {"main": [[{"node": "Create DocFlow ERP spreadsheet", "type": "main", "index": 0}]]}
+  },
+  "settings": {"executionOrder": "v1"},
+  "pinData": {}
+}
