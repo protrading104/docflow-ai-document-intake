@@ -4,6 +4,18 @@ AI-powered accounts-payable automation built with **n8n + Google Gemini**. Vendo
 
 > 💼 **Available for hire** — [my Fiverr profile](https://www.fiverr.com/protrading104)
 
+## 🎬 Live demo
+
+Vendor email arrives → AI reads the PDF → math verified → posted to ERP → team notified. One run, ~15 seconds:
+
+https://github.com/user-attachments/assets/cd487f04-4411-4be3-b01a-21fb6edac2c9
+
+| The workflow | One run, live |
+|---|---|
+| ![n8n canvas](media/workflow-canvas.png) | ![4-pane live demo](media/live-demo.png) |
+
+*Right: the moment one execution fills both ERP tabs and pings Telegram — invoice SW-7741, 3 line items, VERIFIED.*
+
 ## How it works
 
 ```
